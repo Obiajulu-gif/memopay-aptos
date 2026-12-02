@@ -1,0 +1,16 @@
+{
+  "name": "memopay-aptos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "cd move && aptos move test --dev",
+    
+    "demo": "tsx scripts/demo.ts"
+  },
+  "dependencies": {
+    "@aptos-labs/ts-sdk": "^7.5.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

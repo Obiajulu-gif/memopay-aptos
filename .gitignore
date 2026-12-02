@@ -1,0 +1,5 @@
+node_modules/
+.aptos/
+move/build/
+.env*
+*.log

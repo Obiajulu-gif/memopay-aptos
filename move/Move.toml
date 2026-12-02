@@ -1,0 +1,15 @@
+[package]
+name = "MemoPay"
+version = "1.0.0"
+upgrade_policy = "compatible"
+
+[addresses]
+memopay = "_"
+
+[dev-addresses]
+memopay = "0xcafe"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
