@@ -17,11 +17,21 @@ MemoPay started on Circle's Arc chain ([memopay](https://github.com/Obiajulu-gif
 
 The module has no admin, holds no funds and needs no token approvals. Clients never encode the signed bytes themselves: they call the `signing_message` view function, so the bytes signed off-chain always match what the module checks on-chain.
 
+## Deployments
+
+**Aptos devnet** (2 Dec 2026):
+- `memopay::invoices` module: [`0x6c95…0ffb::invoices`](https://explorer.aptoslabs.com/account/0x6c959632898785137f66df097c84f7653d6ad5d98f361ef9a6e197a276080ffb/modules?network=devnet), published in [tx 0x1049…f42e](https://explorer.aptoslabs.com/txn/0x104911233a8d5475c1910e738a5a4c41e4e9701da0aed37ecaf13c746f0bf42e?network=devnet).
+- First paid invoice: [tx 0x3893…1b81](https://explorer.aptoslabs.com/txn/0x3893fe43a3c9f2ceef7b5c433ad216649bc0f4559bfdebb93cae8c8a9b761b81?network=devnet). 0.10 tUSD went from payer `0x6c95…0ffb` to merchant `0x654c…af6d`, `InvoicePaid` was emitted, and `status_of` now returns 1.
+- Circle doesn't issue USDC on Aptos devnet, so this demo uses **tUSD**: a no-value test token that anyone can mint, from `move-testusd/` (metadata `0xc5b3…b69a`). On testnet and mainnet the same module takes Circle's native USDC.
+
+Run the devnet demo yourself: `APTOS_NETWORK=devnet npx tsx scripts/demo.ts`.
+
 ## Repo layout
 
 ```
 move/sources/invoices.move        the memopay::invoices module
 move/tests/invoices_tests.move    9 Move unit tests
+move-testusd/                     devnet-only test stablecoin (no value)
 scripts/demo.ts                   testnet demo with the Aptos TS SDK
 GRANT.md                          draft Aptos Payments Grant application
 ```
@@ -61,7 +71,7 @@ All 9 Move tests pass:
 
 ## Status (honest)
 
-- The module and its tests are complete. The testnet deployment and demo payment will be recorded here once the testnet account is funded.
+- The module, its tests and a live devnet payment are done. A testnet deployment with Circle USDC is next.
 - Only single-key Ed25519 merchant accounts are supported. Multi-key and keyless accounts are on the roadmap.
 - There are no users yet. The Arc mainnet original has one 0.05 USDC self-test payment.
 

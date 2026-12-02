@@ -1,0 +1,11 @@
+[package]
+name = "MemoPayTestUSD"
+version = "1.0.0"
+
+[addresses]
+test_usd = "_"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"

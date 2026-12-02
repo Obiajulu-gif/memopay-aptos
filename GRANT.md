@@ -31,7 +31,7 @@ Freelancers and small businesses that bill in stablecoins still reconcile by han
 
 ## Traction (honest)
 
-- **Built:** the Aptos module is built and tested, and a testnet demo payment is linked in the README.
+- **Built:** the Aptos module is built and tested. It is live on Aptos devnet, where a paid invoice settled on-chain: https://explorer.aptoslabs.com/txn/0x3893fe43a3c9f2ceef7b5c433ad216649bc0f4559bfdebb93cae8c8a9b761b81?network=devnet. The devnet demo uses a no-value test token, because Circle USDC isn't on devnet.
 - **Users and revenue:** none yet. The Arc mainnet original has processed one 0.05 USDC self-test payment.
 - **Distribution:** the founder co-founded ChainMove, a vehicle-financing startup in Nigeria with paying fleet users. That is where his experience of selling to small businesses comes from.
 
