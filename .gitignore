@@ -3,3 +3,4 @@ node_modules/
 move/build/
 .env*
 *.log
+move-testusd/build/
